@@ -58,6 +58,7 @@ imports =
     fishPlugins.fzf-fish
     #fishPlugins.hydro
     #ghostty
+    glow # markdown previewer in terminal
     hello
     pkgs-unstable.kitty
     links2
@@ -65,11 +66,24 @@ imports =
     newsboat
     nix
     nix-diff
-    nix-output-monitor
+    #nix-output-monitor # Too buggy
     trippy
     viu
     youtube-tui
     yt-dlp
+
+    # networking tools
+    #mtr # A network diagnostic tool - added in configuration.nix
+    #iperf3
+    #dnsutils  # `dig` + `nslookup`
+    ldns # replacement of `dig`, it provide the command `drill`
+    #aria2 # A lightweight multi-protocol & multi-source command-line download utility
+    #socat # replacement of openbsd-netcat
+    #nmap # A utility for network discovery and security auditing
+    ipcalc  # it is a calculator for the IPv4/v6 addresses
+
+    iotop # io monitoring
+    iftop # network monitoring
 
     # Previously via Flatpak:
     anki

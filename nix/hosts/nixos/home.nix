@@ -40,12 +40,6 @@ imports =
     fastfetch
     nnn # terminal file manager
 
-    # archives
-    #zip
-    #xz
-    #unzip
-    #p7zip
-
     # utils
     ripgrep # recursively searches directories for a regex pattern
     #jq # A lightweight and flexible command-line JSON processor
@@ -218,21 +212,6 @@ imports =
   #    aws.disabled = true;
   #    gcloud.disabled = true;
   #    line_break.disabled = true;
-  #  };
-  #};
-
-  # alacritty - a cross-platform, GPU-accelerated terminal emulator
-  #programs.alacritty = {
-  #  enable = true;
-  #  # custom settings
-  #  settings = {
-  #    env.TERM = "xterm-256color";
-  #    font = {
-  #      size = 10;
-  #      #draw_bold_text_with_bright_colors = true;
-  #    };
-  #    scrolling.multiplier = 5;
-  #    selection.save_to_clipboard = true;
   #  };
   #};
 

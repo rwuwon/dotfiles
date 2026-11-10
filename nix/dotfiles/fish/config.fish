@@ -9,11 +9,16 @@ if status is-interactive
   uname -a
   uptime
 
+  # Enable core dumps
+  #ulimit -c unlimited
+
   #echo -e "\n[Enter] to connect to gcloud.\nAny other input to exit."
   #while read -l choice
   #  switch $choice
   #    case '' 'm'
   #       mosh deb -- tmux a
+  #    case 'o'
+  #       mosh oracle -- tmux a
   #    case '*'
   #      echo "Exited to shell."
   #      break
@@ -107,7 +112,6 @@ if status is-interactive
   alias ppp="sv stop sshd"
   alias cal='ncal -b'
   alias cp='cp -vi'
-  alias make='time make'
   alias mv='mv -vi'
   alias md='mkdir -p'
   alias yt-dlp='yt-dlp --no-mtime'

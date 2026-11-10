@@ -13,17 +13,16 @@
 #
 # Set the following values to somewhat less than your actual download
 # and uplink speed. In kilobits
-#DOWNLINK=800
-DOWNLINK=15000
-#UPLINK=220
-UPLINK=5000
+DOWNLINK=20000
+UPLINK=6000
 DEV=wlp0s20f3
+#DEV=enp3s0
 
 # clean existing down- and uplink qdiscs, hide errors
 tc qdisc del dev $DEV root    2> /dev/null > /dev/null
 tc qdisc del dev $DEV ingress 2> /dev/null > /dev/null
 
-echo -e 'Shaping' $DEV 'to' $DOWNLINK 'Kbps down,' $UPLINK 'up...\n'
+echo -e '    Shaping' $DEV 'to' $DOWNLINK 'Kbps down,' $UPLINK 'up...'
 
 ###### uplink
 
@@ -101,17 +100,17 @@ tc filter add dev $DEV parent ffff: protocol all prio 50 \
 # Custom addition:
 while true; do
   tc qdisc show dev $DEV
-  echo -en "\n[Enter] to reset. Any other input to continue: "
+  echo -en "    [Enter] to reset. Any other input to continue: "
   read choice
 
   case $choice in
     "")
-      echo -e "tc qdisc del dev $DEV root 2> /dev/null > /dev/null && tc qdisc del dev $DEV ingress 2> /dev/null > /dev/null"
+      #echo -e "tc qdisc del dev $DEV root 2> /dev/null > /dev/null && tc qdisc del dev $DEV ingress 2> /dev/null > /dev/null"
       tc qdisc del dev $DEV root    2> /dev/null > /dev/null
       tc qdisc del dev $DEV ingress 2> /dev/null > /dev/null
       tc qdisc show dev $DEV
       ##sysctl -w net.ipv6.conf.all.disable_ipv6=0
-      echo -e "\nExited."
+      echo -e "    Exited."
       break
       ;;
     *)

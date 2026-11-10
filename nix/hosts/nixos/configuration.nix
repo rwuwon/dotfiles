@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./remote-builder.nix
     ];
 
   # Bootloader.
@@ -16,6 +17,7 @@
   boot.loader.grub.useOSProber = true;
   boot.loader.timeout = 1;
   #boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -49,42 +51,43 @@
   services.spice-vdagentd.enable = true;
   hardware.graphics.enable = true;
 
-  ### Start of section for i3, not sway
+  ### Start of section for x11/i3, not sway
   ## Enable the X11 windowing system.
   #services.xserver.enable = true;
 
   ## Enable the GNOME Desktop Environment.
   #services.desktopManager.gnome.enable = true;
-  services.displayManager.gdm.enable = true;
 
-  services.displayManager.autoLogin = {
-      enable = true;
-      user = "io";
-    };
-
-  # Graphical session to pre-select 
-  #services.displayManager.defaultSession = "sway";
-  services.displayManager.defaultSession = "labwc";
-
-  #services.xserver = {
-  #  enable = true;
-
-  #  windowManager.i3 = {
-  #    enable = true;
-  #    extraPackages = with pkgs; [
-  #      dmenu #application launcher most people use
-  #      i3status # gives you the default i3 status bar
-  #      i3blocks #if you are planning on using i3blocks over i3status
-  #      ];
-  #    };
-  #  };
-  ### End of section for i3, not sway
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "altgr-intl";
-  };
+###  services.displayManager.gdm.enable = true;
+###
+###  services.displayManager.autoLogin = {
+###      enable = true;
+###      user = "io";
+###    };
+###
+###  # Graphical session to pre-select 
+###  #services.displayManager.defaultSession = "sway";
+###  services.displayManager.defaultSession = "labwc";
+###
+###  #services.xserver = {
+###  #  enable = true;
+###
+###  #  windowManager.i3 = {
+###  #    enable = true;
+###  #    extraPackages = with pkgs; [
+###  #      dmenu #application launcher most people use
+###  #      i3status # gives you the default i3 status bar
+###  #      i3blocks #if you are planning on using i3blocks over i3status
+###  #      ];
+###  #    };
+###  #  };
+###  ### End of section for i3, not sway
+###
+###  # Configure keymap in X11
+###  services.xserver.xkb = {
+###    layout = "us";
+###    variant = "altgr-intl";
+###  };
 
   # Enable CUPS to print documents.
   #services.printing.enable = true;
@@ -117,8 +120,11 @@
     #  thunderbird
       pinentry-curses
     ];
-    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnWSu79DOWQHv9/+szfYVX83FW+DqsXKOjLqwpf4DDH io@cassini"
-                                    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINlUXxbg46VdgDnCqjIKkfVvjmzidWTjfiY+pN1m6odM io@stardust" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnWSu79DOWQHv9/+szfYVX83FW+DqsXKOjLqwpf4DDH io@cassini"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINlUXxbg46VdgDnCqjIKkfVvjmzidWTjfiY+pN1m6odM io@stardust"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICt3WeQHxQOJhDcuNjbPmYLwMZL5QKma/0EZS0tNxKRY u0_a413@localhost"
+    ];
   };
 
   security.sudo = {
@@ -187,6 +193,7 @@
 
   # https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  #nix.settings.max-jobs = 0;
   # https://wiki.nixos.org/wiki/Nix_Cookbook#Garbage_collection
   nix.gc.automatic = true;
 

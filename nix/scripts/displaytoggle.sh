@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 SERVICE="swayidle"
 if pgrep -x "$SERVICE" >/dev/null
 then
