@@ -3,11 +3,11 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     #nixgl.url = "github:nix-community/nixGL";
     home-manager = {
-      url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+      url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

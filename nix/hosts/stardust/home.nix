@@ -73,7 +73,7 @@ imports =
     #nix-output-monitor # Too buggy
     trippy
     viu
-    youtube-tui
+    #youtube-tui
     yt-dlp
 
     # networking tools
